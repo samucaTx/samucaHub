@@ -1,0 +1,98 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- Atualiza o Humanoid automaticamente
+local function getHumanoid()
+    local char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    return char:WaitForChild("Humanoid")
+end
+
+-- Valores padrão
+local defaultSpeed = 16
+local defaultJump = 50
+
+-- Cria a janela
+local Window = Rayfield:CreateWindow({
+    Name = "Samuca•Tx Hub",
+    LoadingTitle = "Speed & JumpPower",
+    LoadingSubtitle = "feito na pressa",
+    ConfigurationSaving = {
+        Enabled = false
+    },
+    Discord = {
+        Enabled = false
+    },
+    KeySystem = false
+})
+
+local Tab = Window:CreateTab("Movimento", 4483362458)
+
+-- Toggle Speed
+local speedAtivado = false
+Tab:CreateToggle({
+    Name = "Ativar Speed",
+    CurrentValue = false,
+    Callback = function(Value)
+        speedAtivado = Value
+        if not Value then
+            getHumanoid().WalkSpeed = defaultSpeed
+        end
+    end
+})
+
+-- Input Speed
+Tab:CreateInput({
+    Name = "Velocidade Personalizada",
+    PlaceholderText = "Ex: 100",
+    RemoveTextAfterFocusLost = true,
+    Callback = function(text)
+        local valor = tonumber(text)
+        if valor and speedAtivado then
+            getHumanoid().WalkSpeed = valor
+        end
+    end
+})
+
+-- Speed normal
+Tab:CreateButton({
+    Name = "Velocidade Normal (16)",
+    Callback = function()
+        getHumanoid().WalkSpeed = defaultSpeed
+    end
+})
+
+-- Toggle JumpPower
+local jumpAtivado = false
+Tab:CreateToggle({
+    Name = "Ativar JumpPower",
+    CurrentValue = false,
+    Callback = function(Value)
+        jumpAtivado = Value
+        if not Value then
+            getHumanoid().JumpPower = defaultJump
+        end
+    end
+})
+
+-- Input JumpPower
+Tab:CreateInput({
+    Name = "JumpPower Personalizado",
+    PlaceholderText = "Ex: 150",
+    RemoveTextAfterFocusLost = true,
+    Callback = function(text)
+        local valor = tonumber(text)
+        if valor and jumpAtivado then
+            getHumanoid().JumpPower = valor
+        end
+    end
+})
+
+-- JumpPower normal
+Tab:CreateButton({
+    Name = "JumpPower Normal (50)",
+    Callback = function()
+        getHumanoid().JumpPower = defaultJump
+    end
+})
